@@ -1,0 +1,35 @@
+services:
+  postgres:
+    image: postgres:14
+    container_name: ticket-sales-postgres
+    environment:
+      POSTGRES_USER: ticketadmin
+      POSTGRES_DB: ticket_sales
+      # POSTGRES_PASSWORD is intentionally not set; the user-space setup
+      # in this project uses trust/local auth without a password.
+    ports:
+      - "5432:5432"
+    volumes:
+      - ticket_sales_pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ticketadmin -d ticket_sales"]
+      interval: 5s
+      timeout: 5s
+      retries: 5
+
+  api:
+    build: .
+    container_name: ticket-sales-api
+    depends_on:
+      postgres:
+        condition: service_healthy
+    environment:
+      DATABASE_URL: postgresql+psycopg2://ticketadmin@postgres:5432/ticket_sales
+      APP_ENV: development
+      PORT: "8000"
+    ports:
+      - "8000:8000"
+    command: ["uvicorn", "app.main:app", "--host", "0.0.0.0", "--port", "8000"]
+
+volumes:
+  ticket_sales_pgdata:

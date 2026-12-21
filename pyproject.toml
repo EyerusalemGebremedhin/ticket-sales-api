@@ -1,0 +1,16 @@
+[project]
+name = "ticket-sales-api"
+version = "1.0.0"
+description = "Ticket Sales API - FastAPI backend with PostgreSQL for event seat reservations"
+requires-python = ">=3.10"
+
+[project.scripts]
+seed = "scripts.seed:seed"
+reset-db = "scripts.reset_db:reset_and_seed"
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["."]
+
+[tool.ruff]
+line-length = 100

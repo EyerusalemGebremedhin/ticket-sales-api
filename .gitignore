@@ -1,0 +1,37 @@
+# Byte-compiled / optimized / DLL files
+__pycache__/
+*.py[cod]
+*$py.class
+
+# Virtual environments
+.venv/
+venv/
+env/
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+.DS_Store
+
+# Python
+*.egg-info/
+*.egg
+dist/
+build/
+.eggs/
+.cache/
+.pytest_cache/
+.coverage
+htmlcov/
+.tox/
+
+# Environment files (keep .env.example only)
+.env
+
+# Local PostgreSQL data/runtime (user-installed server for this project)
+pgdata/
+pglog/
+pgrun/
+pgroot/
